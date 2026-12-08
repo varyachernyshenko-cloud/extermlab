@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114800594', 'ym');
+    ym(114800594, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114800594" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анкета клиента | EX-TERMINATION LAB</title>
+  <meta name="description" content="Анкета для клиентов EX-TERMINATION LAB: подбор формата до визита или отзыв после сессии. Казань." />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .anketa-modes { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; justify-content: center; }
+    .anketa-modes button {
+      flex: 1; min-width: 140px; max-width: 240px;
+      padding: 0.85rem 1rem; border: 1px solid rgba(255,255,255,0.15);
+      background: transparent; color: var(--soft-dim); border-radius: 10px;
+      cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+    }
+    .anketa-modes button.active, .anketa-modes button:hover {
+      border-color: var(--rose); color: #fff; background: rgba(180,40,60,0.15);
+    }
+    .anketa-card {
+      max-width: 560px; margin: 0 auto;
+      background: var(--bg2, #141414);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 1.75rem 1.5rem;
+    }
+    .anketa-step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; margin-bottom: 1rem; font-weight: 600;
+    }
+    .anketa-option {
+      display: block; padding: 0.85rem 1rem; margin-bottom: 0.55rem;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      cursor: pointer; transition: 0.15s; font-size: 0.92rem; color: var(--soft-dim);
+    }
+    .anketa-option:hover, .anketa-option.selected {
+      border-color: var(--rose); color: #fff; background: rgba(180,40,60,0.12);
+    }
+    .anketa-option input { display: none; }
+    .anketa-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1.5rem; }
+    .nps-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nps-btn {
+      width: 2.4rem; height: 2.4rem; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15); background: transparent;
+      color: var(--soft-dim); cursor: pointer; font-size: 0.85rem;
+    }
+    .nps-btn.selected, .nps-btn:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .anketa-done { text-align: center; }
+    .anketa-done .summary {
+      text-align: left; background: rgba(0,0,0,0.25); border-radius: 10px;
+      padding: 1rem; margin: 1rem 0; font-size: 0.88rem; color: var(--soft-dim);
+      white-space: pre-wrap; line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .progress-wrap { margin-bottom: 1.25rem; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--soft-muted); margin-bottom: 0.4rem; }
+    .progress-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--rose), #c45); width: 0%; transition: width 0.25s; }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">EX<span>-</span>TERMINATION</a>
+      <nav class="nav">
+        <a href="funeral-party.html">Funeral Party</a>
+        <a href="crash-burn.html">Crash & Burn</a>
+        <a href="breakup-box.html">Breakup Box</a>
+        <a href="quiz.html">Квиз</a>
+        <a href="anketa.html" class="active">Анкета</a>
+        <a href="booking.html">Запись</a>
+      </nav>
+      <a href="booking.html" class="btn btn-primary btn-sm">Забронировать</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню">☰</button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Главная</a>
+    <a href="funeral-party.html">Funeral Party</a>
+    <a href="crash-burn.html">Crash & Burn</a>
+    <a href="breakup-box.html">Breakup Box</a>
+    <a href="quiz.html">Квиз</a>
+    <a href="anketa.html">Анкета</a>
+    <a href="booking.html">Запись</a>
+    <a href="reviews.html">Отзывы</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('images/hero.jpg')"></div>
+    <div class="container text-center">
+      <p class="section-label">Клиентам</p>
+      <h1>Анкета</h1>
+      <p style="margin-left:auto;margin-right:auto">До визита — подберём формат. После — соберём отзыв. Всё коротко и по делу.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="anketa-modes" id="modeSelect">
+        <button type="button" data-mode="before" class="active">🖤 До визита</button>
+        <button type="button" data-mode="after">✨ После визита</button>
+      </div>
+
+      <div class="anketa-card" id="anketaRoot">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Шаг <span id="stepNum">1</span> из <span id="stepTotal">5</span></span>
+            <span id="progressPct">20%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+        </div>
+
+        <div id="stepHost"></div>
+
+        <div class="anketa-nav" id="anketaNav">
+          <button type="button" class="btn btn-ghost btn-sm" id="prevBtn" disabled>← Назад</button>
+          <button type="button" class="btn btn-primary btn-sm" id="nextBtn">Далее →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">EX-TERMINATION LAB</div>
+          <p class="footer-meta">Казань · ул. Баумана · 2026</p>
+        </div>
+        <div class="footer-col">
+          <h4>Услуги</h4>
+          <a href="funeral-party.html">Funeral Party</a>
+          <a href="crash-burn.html">Crash & Burn</a>
+          <a href="breakup-box.html">Breakup Box</a>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <a href="quiz.html">Квиз</a>
+          <a href="anketa.html">Анкета</a>
+          <a href="booking.html">Запись</a>
+          <a href="reviews.html">Отзывы</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ссылки</h4>
+          <a href="privacy.html">Конфиденциальность</a>
+          <a href="https://t.me/ExTermination_bot" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <p class="footer-copy">КФУ · ИУЭФ · Прошлая глава закрыта.</p>
+    </div>
+  </footer>
+
+  <a href="https://t.me/ExTermination_bot" class="float-tg" target="_blank" rel="noopener" title="Telegram">
+    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.121.099.154.232.17.326.016.094.036.308.02.475z"/></svg>
+  </a>
+  <script src="common.js"></script>
+  <script>
+(function () {
+  var mode = 'before';
+  var step = 0;
+  var answers = {};
+
+  var BEFORE = [
+    {
+      key: 'source',
+      title: 'Откуда узнала о нас?',
+      options: ['Telegram / канал', 'ВКонтакте', 'Подруга посоветовала', 'Яндекс / поиск', 'Реклама', 'Другое']
+    },
+    {
+      key: 'mood',
+      title: 'Как ты сейчас себя чувствуешь?',
+      options: ['Хочу выть и плакать', 'Хочу всё разнести', 'Хочу тусить с подругами', 'Просто закрыть главу спокойно']
+    },
+    {
+      key: 'format',
+      title: 'Какой формат ближе?',
+      options: ['Funeral Party (с подругами)', 'Crash & Burn Lab (соло / краш)', 'Breakup Box (домой)', 'Пока не знаю — подскажите']
+    },
+    {
+      key: 'company',
+      title: 'Сколько человек планируешь?',
+      options: ['1 — соло', '2–4', '5+ Girl Gang']
+    },
+    {
+      key: 'when',
+      title: 'Когда удобно?',
+      options: ['На этой неделе', 'На выходных', 'Через 1–2 недели', 'Дата гибкая']
+    },
+    {
+      key: 'contacts',
+      title: 'Как к тебе обращаться и куда написать?',
+      type: 'form'
+    }
+  ];
+
+  var AFTER = [
+    {
+      key: 'visited',
+      title: 'Какой формат был у тебя?',
+      options: ['Funeral Party', 'Crash & Burn Lab', 'Breakup Box', 'Комбо']
+    },
+    {
+      key: 'nps',
+      title: 'С какой вероятностью порекомендуешь нас подруге? (0–10)',
+      type: 'nps'
+    },
+    {
+      key: 'like',
+      title: 'Что понравилось больше всего?',
+      options: ['Атмосфера / эстетика', 'Краш-зона', 'Ритуал / торт', 'Команда', 'Фото / total black', 'Всё в комплексе']
+    },
+    {
+      key: 'improve',
+      title: 'Что можно улучшить?',
+      options: ['Ничего, всё ок', 'Запись / связь', 'Инструктаж', 'Инвентарь', 'Цена / пакеты', 'Другое — напишу']
+    },
+    {
+      key: 'review',
+      title: 'Можно ли использовать твой отзыв (анонимно или с именем)?',
+      options: ['Да, анонимно', 'Да, с именем / ником', 'Нет, только для вас']
+    },
+    {
+      key: 'feedback_text',
+      title: 'Пара слов о визите (по желанию) и контакт',
+      type: 'form_after'
+    }
+  ];
+
+  function steps() { return mode === 'before' ? BEFORE : AFTER; }
+
+  function el(id) { return document.getElementById(id); }
+
+  function setProgress() {
+    var total = steps().length;
+    var pct = Math.round(((step + 1) / total) * 100);
+    el('stepNum').textContent = String(step + 1);
+    el('stepTotal').textContent = String(total);
+    el('progressPct').textContent = pct + '%';
+    el('progressBar').style.width = pct + '%';
+  }
+
+  function renderStep() {
+    var list = steps();
+    if (step >= list.length) {
+      showDone();
+      return;
+    }
+    el('anketaNav').classList.remove('hidden');
+    setProgress();
+    var s = list[step];
+    var host = el('stepHost');
+    var html = '<div class="anketa-step"><h3>' + s.title + '</h3>';
+
+    if (s.type === 'nps') {
+      html += '<div class="nps-row">';
+      for (var i = 0; i <= 10; i++) {
+        var sel = answers.nps === String(i) ? ' selected' : '';
+        html += '<button type="button" class="nps-btn' + sel + '" data-nps="' + i + '">' + i + '</button>';
+      }
+      html += '</div>';
+    } else if (s.type === 'form') {
+      html +=
+        '<div class="form-group"><label>Имя</label><input type="text" id="fName" placeholder="Как к тебе обращаться" value="' + (answers.name || '') + '" /></div>' +
+        '<div class="form-group"><label>Telegram или телефон</label><input type="text" id="fContact" placeholder="@username или +7…" value="' + (answers.contact || '') + '" /></div>' +
+        '<div class="form-group"><label>Комментарий (необязательно)</label><textarea id="fComment" rows="3" placeholder="Пожелания, надпись на торт…">' + (answers.comment || '') + '</textarea></div>';
+    } else if (s.type === 'form_after') {
+      html +=
+        '<div class="form-group"><label>Отзыв</label><textarea id="fReview" rows="4" placeholder="Что запомнилось…">' + (answers.review_text || '') + '</textarea></div>' +
+        '<div class="form-group"><label>Имя / ник (если можно указать)</label><input type="text" id="fName" value="' + (answers.name || '') + '" /></div>' +
+        '<div class="form-group"><label>Контакт (по желанию)</label><input type="text" id="fContact" value="' + (answers.contact || '') + '" /></div>';
+    } else {
+      (s.options || []).forEach(function (opt) {
+        var sel = answers[s.key] === opt ? ' selected' : '';
+        html += '<label class="anketa-option' + sel + '"><input type="radio" name="q" value="' + opt.replace(/"/g, '&quot;') + '"' + (answers[s.key] === opt ? ' checked' : '') + ' /><span>' + opt + '</span></label>';
+      });
+    }
+    html += '</div>';
+    host.innerHTML = html;
+
+    el('prevBtn').disabled = step === 0;
+    el('nextBtn').textContent = step === list.length - 1 ? 'Отправить' : 'Далее →';
+
+    host.querySelectorAll('.anketa-option').forEach(function (lab) {
+      lab.addEventListener('click', function () {
+        host.querySelectorAll('.anketa-option').forEach(function (x) { x.classList.remove('selected'); });
+        lab.classList.add('selected');
+        var inp = lab.querySelector('input');
+        if (inp) inp.checked = true;
+      });
+    });
+    host.querySelectorAll('.nps-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        host.querySelectorAll('.nps-btn').forEach(function (x) { x.classList.remove('selected'); });
+        btn.classList.add('selected');
+        answers.nps = btn.getAttribute('data-nps');
+      });
+    });
+  }
+
+  function collectCurrent() {
+    var s = steps()[step];
+    if (!s) return true;
+    if (s.type === 'nps') {
+      if (answers.nps == null) { alert('Выбери оценку от 0 до 10'); return false; }
+      return true;
+    }
+    if (s.type === 'form') {
+      var name = (el('fName') && el('fName').value || '').trim();
+      var contact = (el('fContact') && el('fContact').value || '').trim();
+      if (!name || !contact) { alert('Укажи имя и контакт'); return false; }
+      answers.name = name;
+      answers.contact = contact;
+      answers.comment = (el('fComment') && el('fComment').value || '').trim();
+      return true;
+    }
+    if (s.type === 'form_after') {
+      answers.review_text = (el('fReview') && el('fReview').value || '').trim();
+      answers.name = (el('fName') && el('fName').value || '').trim();
+      answers.contact = (el('fContact') && el('fContact').value || '').trim();
+      return true;
+    }
+    var checked = document.querySelector('input[name="q"]:checked');
+    if (!checked) { alert('Выбери вариант'); return false; }
+    answers[s.key] = checked.value;
+    return true;
+  }
+
+  function buildSummary() {
+    var lines = [];
+    lines.push(mode === 'before' ? 'АНКЕТА ДО ВИЗИТА' : 'ОТЗЫВ ПОСЛЕ ВИЗИТА');
+    lines.push('— EX-TERMINATION LAB —');
+    var map = {
+      source: 'Откуда узнала',
+      mood: 'Настроение',
+      format: 'Формат',
+      company: 'Компания',
+      when: 'Когда',
+      visited: 'Формат визита',
+      nps: 'NPS (0–10)',
+      like: 'Понравилось',
+      improve: 'Улучшить',
+      review: 'Публикация отзыва',
+      name: 'Имя',
+      contact: 'Контакт',
+      comment: 'Комментарий',
+      review_text: 'Текст отзыва'
+    };
+    Object.keys(map).forEach(function (k) {
+      if (answers[k] != null && answers[k] !== '') lines.push(map[k] + ': ' + answers[k]);
+    });
+    return lines.join('\n');
+  }
+
+  function showDone() {
+    el('anketaNav').classList.add('hidden');
+    el('progressBar').style.width = '100%';
+    el('progressPct').textContent = '100%';
+    var text = buildSummary();
+    var tg = 'https://t.me/ExTermination_bot?text=' + encodeURIComponent(text);
+    var mail = 'mailto:hello@exlab-kzn.ru?subject=' + encodeURIComponent('Анкета EX-TERMINATION LAB') + '&body=' + encodeURIComponent(text);
+    el('stepHost').innerHTML =
+      '<div class="anketa-done">' +
+      '<p class="section-label">Готово</p>' +
+      '<h3 style="font-family:Cormorant Garamond,serif;font-size:1.4rem;margin-bottom:0.5rem">Спасибо 🖤</h3>' +
+      '<p style="color:var(--soft-dim);font-size:0.9rem">Отправь ответы нам в Telegram или на почту — так мы точно получим анкету.</p>' +
+      '<div class="summary">' + text.replace(/</g, '&lt;') + '</div>' +
+      '<a class="btn btn-primary" href="' + tg + '" target="_blank" rel="noopener">Отправить в Telegram</a>' +
+      '<a class="btn btn-ghost" style="display:block;margin-top:0.6rem" href="' + mail + '">Отправить на почту</a>' +
+      '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:1rem" id="restartBtn">Пройти ещё раз</button>' +
+      '</div>';
+    var r = el('restartBtn');
+    if (r) r.onclick = function () { answers = {}; step = 0; renderStep(); };
+    if (window.ym) {
+      try { ym(114800594, 'reachGoal', mode === 'before' ? 'anketa_before' : 'anketa_after'); } catch (e) {}
+    }
+  }
+
+  el('nextBtn').addEventListener('click', function () {
+    if (!collectCurrent()) return;
+    step++;
+    if (step >= steps().length) showDone();
+    else renderStep();
+  });
+  el('prevBtn').addEventListener('click', function () {
+    collectCurrent();
+    if (step > 0) step--;
+    renderStep();
+  });
+
+  document.querySelectorAll('#modeSelect button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#modeSelect button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      mode = btn.getAttribute('data-mode');
+      answers = {};
+      step = 0;
+      renderStep();
+    });
+  });
+
+  renderStep();
+})();
+  </script>
+</body>
+</html>
